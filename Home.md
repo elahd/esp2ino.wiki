@@ -14,7 +14,7 @@ If you're brave enough to test a different device or a different third party fir
 Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up the device for the first time, don't update firmware when prompted.
 
 ## Load esp2ino onto your Wyze device
-1. Download the WyzeUpdater package for your operating system from esp2ino's [releases page](/elahd/esp2ino/releases). If you don't see a package for your operating system, see [Running WyzeUpdater From Source](Advanced\ Installation.md#wyzeupdater_source).
+1. Download the WyzeUpdater package for your operating system from esp2ino's [releases page](/elahd/esp2ino/releases). If you don't see a package for your operating system, see [Running WyzeUpdater From Source](Advanced\ Installation#wyzeupdater_source).
 2. From the command prompt, use WyzeUpdater to get a list of your Wyze devices:
 
    - **MacOS:** `./wyze_updater_macos list`
@@ -43,13 +43,13 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
 ## Use esp2ino to flash custom firmware
 
-1. **Connect to esp2ino by going to http://esp2ino.local in a web browser.** esp2ino tries to connect to your Wi-Fi network using the network credentials saved by Wyze's firmware. See [Troubleshooting Wi-Fi](Troubleshooting.md#wifi_trouble) if you can't access esp2ino.
+1. **Connect to esp2ino by going to http://esp2ino.local in a web browser.** esp2ino tries to connect to your Wi-Fi network using the network credentials saved by Wyze's firmware. See [Troubleshooting Wi-Fi](Troubleshooting#wifi_trouble) if you can't access esp2ino.
 
     ![esp2ino in a Web Browser](resources/screenshots/esp2ino_welcome.png)
 
 2. **Use esp2ino's Download Backup button to download a backup of your factory firmware.** Keep this somewhere safe in case you want to switch back to your factory firmware in the future.
 3. **Use the Select Replacement Firmware dropdown to tell esp2ino which third party firmware you want to load.** Select Tasmota to have esp2ino automatically install the latest version of Tasmota, or select Cutom URL to provide your own firmware URL.
-   <br>See [Requirements for Third Party Firmware](Advanced\ Installation.md#firmware_req) for notes on providing your own firmware. If you want to install firmware that you've downloaded onto your computer, see [Uploading Firmware From Your Computer](Advanced\ Installation.md#firmware_local).
+   <br>See [Requirements for Third Party Firmware](Advanced\ Installation#firmware_req) for notes on providing your own firmware. If you want to install firmware that you've downloaded onto your computer, see [Uploading Firmware From Your Computer](Advanced\ Installation#firmware_local).
 4. **Click Install to push the new firmware onto the device:**
     <br>![esp2ino in Progress](resources/screenshots/esp2ino_progress.png)
     <br>![esp2ino Success](resources/screenshots/esp2ino_success.png)
