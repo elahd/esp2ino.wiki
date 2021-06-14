@@ -14,7 +14,7 @@ If you can't access esp2ino from a web browser at `http://esp2ino.local`, try th
 
 1. **Check if already connected.** Log into your router to see if esp2ino is conencted to your network. If it is, you can access esp2ino in your web browser using the device's IP address (e.g.: `http://192.168.1.100`) instead of `http://esp2ino.local`.
 2. **Try to connect using EspTouch.** See [Manually Connecting esp2ino to Wi-Fi](#smartconfig), below.
-3. **Use fallback mode.** See [Fallback / Offline Mode](Advanced\ Installation.md#wifi_fallback).
+3. **Use fallback mode.** See [Fallback / Offline Mode](Advanced%20Installation.md#wifi_fallback).
 
 <a name="smartconfig"></a>
 ## Manually Connecting esp2ino to Wi-Fi
