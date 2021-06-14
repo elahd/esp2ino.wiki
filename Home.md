@@ -53,7 +53,8 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 4. **Click Install to push the new firmware onto the device.** esp2ino will show progress as it works:
     <br>![esp2ino in Progress](resources/screenshots/esp2ino_progress.png)
     ![esp2ino Success](resources/screenshots/esp2ino_success.png)<br>
-1. **Wait for your device to boot into its new firmware.** Better yet, walk away. After the first boot, your device will be unresponsive for a few minutes while esp2ino rearranges files. *It's critical that you don't mess around with the device during this time. No button pushing, unplugging, reloading the web page, etc.*
+5. **Wait for your device to boot into its new firmware.** Better yet, walk away. After the first boot, your device will be unresponsive for a few minutes while esp2ino rearranges files. *It's critical that you don't mess around with the device during this time. No button pushing, unplugging, reloading the web page, etc.*
+6. With some firmware (like Tasmota), you'll know that your device is ready for use when you can access the Tasmota Wi-Fi network. With other firmware, you'll know the device is ready when it connects to your router.
 
 # Tasmota Device Templates
 
