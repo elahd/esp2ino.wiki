@@ -50,7 +50,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 2. **Use esp2ino's Download Backup button to download a backup of your factory firmware.** Keep this somewhere safe in case you want to switch back to your factory firmware in the future.
 3. **Use the Select Replacement Firmware dropdown to tell esp2ino which third party firmware you want to load.** Select Tasmota to have esp2ino automatically install the latest version of Tasmota, or select Cutom URL to provide your own firmware URL.
    <br><br>See [Requirements for Third Party Firmware](Advanced%20Installation#firmware_req) for notes on providing your own firmware. If you want to install firmware that you've downloaded onto your computer, see [Uploading Firmware From Your Computer](Advanced%20Installation#firmware_local).
-4. **Click Install to push the new firmware onto the device:**
+4. **Click Install to push the new firmware onto the device. esp2ino will show progress as it works:**
     <br>![esp2ino in Progress](resources/screenshots/esp2ino_progress.png)
     ![esp2ino Success](resources/screenshots/esp2ino_success.png)<br>
 1. **Wait for your device to boot into its new firmware.** Better yet, walk away. After the first boot, your device will be unresponsive for a few minutes while esp2ino rearranges files. *It's critical that you don't mess around with the device during this time. No button pushing, unplugging, reloading the web page, etc.*
