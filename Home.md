@@ -43,7 +43,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
 ## Use esp2ino to flash custom firmware
 
-1. **Connect to esp2ino by going to http://esp2ino.local in a web browser.** esp2ino tries to connect to your Wi-Fi network using the network credentials saved by Wyze's firmware. See [Troubleshooting Wi-Fi](Troubleshooting#wifi_trouble) if you can't access esp2ino.
+1. **Connect to esp2ino by going to http://esp2ino.local in a web browser.** esp2ino will try to connect to your Wi-Fi network using the network credentials saved by Wyze's firmware. See [Troubleshooting Wi-Fi](Troubleshooting#wifi_trouble) if you can't access esp2ino.
 
     ![esp2ino in a Web Browser](resources/screenshots/esp2ino_welcome.png)
 
