@@ -67,11 +67,3 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
     {"NAME":"Wyze Bulb","GPIO":[5728,0,0,0,0,0,0,0,0,416,417,0,0,0],"FLAG":0,"BASE":48}
 
    *[(via Tasmota Device Templates Repository)](https://templates.blakadder.com/wyze_WLPA19.html)*
-
-# Sources
-
-This project borrows bits and pieces from:
-1. [Tuya-Convert](https://github.com/ct-Open-Source/tuya-convert)
-2. Espressif's [ESP8266_RTOS_SDK program samples](https://github.com/espressif/ESP8266_RTOS_SDK/tree/master/examples).
-
-***
