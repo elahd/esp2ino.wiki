@@ -1,5 +1,3 @@
-# Advanced Installation
-
 <a name="wyzeupdater_source"></a>
 ## Running WyzeUpdater From Source
 
