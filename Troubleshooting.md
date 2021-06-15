@@ -42,4 +42,4 @@ You may find that Tasmota reboots every 30 seconds. To stop this, you need to pu
 
 <a name="support"></a>
 ## Requesting Support
-If you're running into trouble with esp2ino, start a discussion an issue at https://github.com/elahd/esp2ino/discussions. If you've already loaded esp2ino onto your device, be sure to include the device's debug information. You can load this data by clicking on "Show Device Information" at the bottom of the esp2ino web UI.
+If you're running into trouble with esp2ino, start a discussion at https://github.com/elahd/esp2ino/discussions. If you've already loaded esp2ino onto your device, be sure to include the device's debug information. You can load this data by clicking on "Show Device Information" at the bottom of the esp2ino web UI.
