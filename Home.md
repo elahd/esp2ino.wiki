@@ -1,6 +1,6 @@
 # Installing on Wyze Plug and Wyze Bulb
 
-# Requirements
+## Requirements
 
 1. [**Wyze Plug**](https://wyze.com/wyze-plug.html) (model WLPP1) or [**Wyze Bulb**](https://wyze.com/wyze-bulb.html) (model WLPA19). These are both the old, pre-2021 version of each device.
 2. **A third party firmware URL.** I've only tested Tasmota 9.2's full build. esp2ino *should* work with ESPurna, esphome, and any other firmware package built using the ESP8266 Arduino framework.
@@ -8,12 +8,12 @@
 
 If you're brave enough to test a different device or a different third party firmware, please open a GitHub issue or submit a pull request with a change to this document.
 
-# Instructions
+## Instructions
 
-## Setup your Wyze device using the Wyze app
+### Setup your Wyze device using the Wyze app
 Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up the device for the first time, don't update firmware when prompted.
 
-## Load esp2ino onto your Wyze device
+### Load esp2ino onto your Wyze device
 1. Download the WyzeUpdater package for your operating system from esp2ino's [releases page](/elahd/esp2ino/releases). If you don't see a package for your operating system, see [Running WyzeUpdater From Source](Advanced%20Installation#wyzeupdater_source).
 2. From the command prompt, use WyzeUpdater to get a list of your Wyze devices:
 
@@ -41,7 +41,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
 5. **Wait a few minutes** for esp2ino to load onto your Wyze device...
 
-## Use esp2ino to flash custom firmware
+### Use esp2ino to flash custom firmware
 
 1. **Connect to esp2ino by going to http://esp2ino.local in a web browser.** esp2ino will try to connect to your Wi-Fi network using the network credentials saved by Wyze's firmware. See [Troubleshooting Wi-Fi](Troubleshooting#wifi_trouble) if you can't access esp2ino.
 
