@@ -1,5 +1,3 @@
-# Troubleshooting
-
 <a name="wifi_trouble"></a>
 ## Troubleshooting Wi-Fi
 
