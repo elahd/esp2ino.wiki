@@ -27,17 +27,17 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
    - **MacOS:**
  
-         sudo ./wyze_updater_macos update -s -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
+         sudo ./wyze_updater_macos update -x remote -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
 
    - **Windows:**
     
         Use a [command prompt with administrator privileges](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/).
         
-         ./wyze_updater_win.exe update -s -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
+         ./wyze_updater_win.exe update -x remote -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
 
    - **Linux:**
 
-         sudo ./wyze_updater_linux update -s -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
+         sudo ./wyze_updater_linux update -x remote -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
 
 5. **Wait a few minutes** for esp2ino to load onto your Wyze device...
 
