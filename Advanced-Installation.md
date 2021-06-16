@@ -1,15 +1,15 @@
 <a name="wyzeupdater_source"></a>
 ## Running WyzeUpdater From Source
 
-The WyzeUpdater scripts released with esp2ino are packaged as single-file executables using [PyInstaller](https://www.pyinstaller.org/). PyInstaller takes care of package dependencies, making the install process easier for most users. If you're running into trouble using a pre-packaged WyzeUpdater build, you can install WyzeUpdater's dependencies manually.
+The WyzeUpdater scripts released with esp2ino are packaged as single-file executables using [PyInstaller](https://www.pyinstaller.org/). PyInstaller takes care of package dependencies, making the install process easier for most users. If you're using Linux or are running into trouble using a pre-packaged WyzeUpdater build, you can install WyzeUpdater's dependencies manually.
 
-1. Install [Python 3](https://www.python.org/downloads/) and [git](https://git-scm.com/) using the standard Windows installers.
-2. Create a folder on your computer to hold all of the files required for this project. This guide assumes  `c:\esp2ino`.
+1. Install [Python 3](https://www.python.org/downloads/) and [git](https://git-scm.com/) using your operating system's standard installers.
+2. Create a folder on your computer to hold all of the files required for this project. This guide assumes `c:\esp2ino`.
 3. Open a command prompt in the project folder.
 4. From the command prompt, download and install [pip](https://pip.pypa.io/en/stable/installing/):
    
         curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-        python get-pip.py
+        python3 get-pip.py
 
 5. Clone the `remote-url` branch of [WyzeUpdater](https://github.com/elahd/WyzeUpdater) into `c:\esp2ino` so that `wyze_updater.py` is accessible at `c:\esp2ino\WyzeUpdater\wyze_updater.py`. From `c:\esp2ino`, run:
         
@@ -23,7 +23,7 @@ The WyzeUpdater scripts released with esp2ino are packaged as single-file execut
 
 7. Run WyzeUpdater from `c:\esp2ino\WyzeUpdater` as:
 
-   `python wyze_updater.py list` 
+   `python3 wyze_updater.py list` 
 
 <a name="firmware_req"></a>
 ## Requirements for Third Party Firmware
