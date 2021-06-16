@@ -14,12 +14,12 @@ If you're brave enough to test a different device or a different third party fir
 Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up the device for the first time, don't update firmware when prompted.
 
 ### Load esp2ino onto your Wyze device
-1. Download the WyzeUpdater package for your operating system from esp2ino's [releases page](/elahd/esp2ino/releases). If you don't see a package for your operating system, see [Running WyzeUpdater From Source](Advanced%20Installation#wyzeupdater_source).
+1. Download the WyzeUpdater package for your operating system from esp2ino's [releases page](/elahd/esp2ino/releases). If you're running Linux or don't see a package for your operating system, see [Running WyzeUpdater From Source](Advanced%20Installation#wyzeupdater_source).
 2. From the command prompt, use WyzeUpdater to get a list of your Wyze devices:
 
    - **MacOS:** `./wyze_updater_macos list`
    - **Windows:** `./wyze_updater_win.exe list`
-   - **Linux:** `./wyze_updater_linux list`
+   - **Linux:** `python3 wyze_updater.py list`
 
     When prompted, enter your username, password, and OTP to log in.
 3. Find the Wyze device you want to flash and copy its Device MAC.
@@ -37,7 +37,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
    - **Linux:**
 
-         sudo ./wyze_updater_linux update -x remote -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
+         sudo python3 wyze_updater.py update -x remote -d DEVICEMAC -f https://github.com/elahd/esp2ino/releases/latest/download/esp2ino.bin
 
 5. **Wait a few minutes** for esp2ino to load onto your Wyze device...
 
