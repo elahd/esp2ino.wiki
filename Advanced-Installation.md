@@ -1,4 +1,5 @@
 <a name="wyzeupdater_source"></a>
+
 ## Running WyzeUpdater From Source
 
 The WyzeUpdater scripts released with esp2ino are packaged as single-file executables using [PyInstaller](https://www.pyinstaller.org/). PyInstaller takes care of package dependencies, making the install process easier for most users. If you're using Linux or are running into trouble using a pre-packaged WyzeUpdater build, you can install WyzeUpdater's dependencies manually.
@@ -7,66 +8,80 @@ The WyzeUpdater scripts released with esp2ino are packaged as single-file execut
 2. Create a folder on your computer to hold all of the files required for this project. This guide assumes `c:\esp2ino`.
 3. Open a command prompt in the project folder.
 4. From the command prompt, download and install [pip](https://pip.pypa.io/en/stable/installing/):
-   
-        curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-        python3 get-pip.py
+
+    ```console
+    curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+    python3 get-pip.py
+    ```
 
 5. Clone the `remote-url` branch of [WyzeUpdater](https://github.com/elahd/WyzeUpdater) into `c:\esp2ino` so that `wyze_updater.py` is accessible at `c:\esp2ino\WyzeUpdater\wyze_updater.py`. From `c:\esp2ino`, run:
-        
-        git clone https://github.com/elahd/WyzeUpdater.git
-        cd WyzeUpdater
-        git switch remote-url
+
+    ```console
+    git clone https://github.com/elahd/WyzeUpdater.git
+    cd WyzeUpdater
+    git switch remote-url
+    ```
 
 6. Use pip to install Python dependencies. From `c:\esp2ino\WyzeUpdater`, run:
 
-        pip install -r requirements.txt
+    ```console
+    pip install -r requirements.txt
+    ```
 
 7. Run WyzeUpdater from `c:\esp2ino\WyzeUpdater` as:
 
-   `python3 wyze_updater.py list` 
+    ```console
+    python3 wyze_updater.py list
+    ```
 
 <a name="firmware_req"></a>
+
 ## Requirements for Third Party Firmware
 
 Third party firmware must meet the below requirements:
 
-1) **Smaller than your idle OTA partition.**  For Wyze devices, this is 983,040 bytes. For all others, click on "Show Device Info" at the bottom of the esp2ino web interface. The idle OTA partition size is the value in parentheses next to `Idle Partition:`.
-2) **Not compressed.** That is, the file must end in `.bin` and not `.bin.gz`.
-3) **Accessible without SSL.** That is, with a URL starting with `http`, not `https`.
+1) __Smaller than your idle OTA partition.__  For Wyze devices, this is around 900kb. For all others, click on "Show Device Info" at the bottom of the esp2ino web interface. The idle OTA partition size is the value in parentheses next to `Idle Partition:`. The acceptable firmware size is a smidge smaller than the reported idle partition size.
+2) __Not compressed.__ That is, the file must end in `.bin` and not `.bin.gz`.
+3) __Accessible without SSL.__ That is, esp2ino can only download firmware over the internet from URLs that start with `http`, not `https`.
 
-If you want to load firmware that is only available via SSL (e.g.: ESPurna on GitHub), download the binary to your computer and upload via [Uploading Firmware From Your Computer](#firmware_local).
+If you want to load firmware that is only available via SSL (e.g.: ESPurna on GitHub), download the binary to your computer and upload via esp2ino's Upload File option.
 
-<a name="wifi_fallback"></a>
-## Fallback / Offline Mode
+<a name="esphome"></a>
 
-If esp2ino can't connect to your Wi-Fi network within 2 minutes of turning on, it'll enter fallback mode. In fallback mode, esp2ino will start a Wi-Fi access point named `esp2ino`.
+## Installing ESPHome
 
-You can load firmware onto the device when it's in fallback mode as follows:
+ESPHome can be flashed using esp2ino, with an extra step. ESPHome tends to generate firmware images that are too large for OTA flashing directly via esp2ino. ESPHome can be flashed as follows:
 
-1. Power cycle your device and wait 2 minutes.
-2. Connect to the `esp2ino` Wi-Fi network. If you don't see this Wi-Fi network, esp2ino may already be connected to your router. See [Troubleshooting Wi-Fi](Troubleshooting.md#wifi_trouble).
-3. Access esp2ino in a web browser at `http://10.0.0.1`.
-4. Load third party firmware via [Uploading Firmware From Your Computer](#firmware_local).
+1. Install esp2ino on your device.
+2. Create a new, bare-bones ESPHome device configuration. Using the below template, replacing the placeholders for device name, Wi-Fi SSID, and Wi-Fi password. The OTA password and fallback SSID/password can be left as-is.  
 
-<a name="firmware_local"></a>
-## Uploading Firmware From Your Computer
+    ```c
+    esphome:  
+      name: YOUR_DEVICE_NAME  
+      platform: ESP8266  
+      board: esp01_1m  
+      
+    # Enable logging  
+    logger:  
+      
+    # Enable Home Assistant API  
+    api:  
+      
+    ota:  
+      password: "f892955893d7bb3018236efdd8b39e83"  
+      
+    wifi:  
+      ssid: "YOUR_WIFI_SSID"  
+      password: "YOUR_WIFI_PASSWORD"  
+      
+      # Enable fallback hotspot (captive portal) in case wifi connection fails  
+      ap:  
+        ssid: "Minimal Fallback Hotspot"  
+        password: "u6EA80oPgQ3W"  
+      
+    captive_portal:  
+    ```  
 
-You can upload firmware to esp2ino from your computer by spinning up a simple Python web server. The instructions below assume that you're using Windows, are working in `c:\esp2ino`, and are installing Tasmota. You can install from your computer using either [fallback mode](#wifi_fallback) or the "normal" Wi-Fi network mode.
-
-1. Build WyzeUpdater from source via [Running WyzeUpdater From Source](#wyzeupdater_source).
-2. Download the [latest Tasmota bin](https://github.com/arendst/Tasmota/releases) into  `c:\esp2ino` so that it is accessible as `c:\esp2ino\thirdparty.bin`. *Be sure to use the full, uncompressed installer with the filename `tasmota.bin`.* From `c:\esp2ino`, run:
-
-        curl -L http://ota.tasmota.com/tasmota/release/tasmota.bin -o thirdparty.bin
-
-3. If you downloaded  `tasmota.bin` using a web browser, be sure to rename it to `thirdparty.bin`.
-4. Run a Python web server to make `thirdparty.bin` available to esp2ino. From `c:\esp2ino`, run:
-
-        python -m http.server 8080
-
-    You'll see the following if the web server has started successfully:
-
-        Serving HTTP on :: port 8080 (http://[::]:8080/) ...
-5. [Get your computer's IP address](https://lifehacker.com/how-to-find-your-local-and-external-ip-address-5833108).
-6. Follow esp2ino's [main installation instructions](Installation.md). In step 3, use the Custom URL `http://YOURIP/thirdparty.bin`. That is, if your IP address is 192.168.1.100, you would enter `http://192.168.1.100/thirdparty.bin`.
-7. Continue with the main installation instructions.
-8. Kill the Python web server by pressing `Ctrl + C` in the command prompt window.
+3. Build the firmware and download the binary onto your computer. In Home Assistant, use the "Manual" install option to downlaod the binary.
+4. Flash this firmware on to your device using esp2ino's Upload File option. Wait for the device to boot into ESPHome.
+5. Modify the device's ESPHome configuration in Home Assistant with your desired sensors, etc. Install the firmware using ESPHome's "Wireless" install option.

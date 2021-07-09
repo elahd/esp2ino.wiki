@@ -1,29 +1,46 @@
 <a name="wifi_trouble"></a>
-## Troubleshooting Wi-Fi
 
-esp2ino tries to connect to Wi-Fi through the following steps:
+## esp2ino's Web Interface Doesn't Load
 
-1. Look for Wi-Fi credentials saved by the Wyze firmware.
-2. Look for Wi-Fi credentials saved using ESP8266_RTOS_SDK's Wi-Fi libraries (non-Wyze firmware).
-3. Wait for Wi-Fi credentials via ESP-Touch.
-4. If esp2ino can't connect to Wi-Fi within 2 minutes of turning on, it'll enter fallback mode. In fallback mode, esp2ino will start a Wi-Fi access point named `esp2ino`.
+If you can't access esp2ino at [http://esp2ino.local], try [http://10.0.0.1].
 
-If you can't access esp2ino from a web browser at `http://esp2ino.local`, try the following steps in order:
+## esp2ino is in Safe Mode
 
-1. **Check if already connected.** Log into your router to see if esp2ino is conencted to your network. If it is, you can access esp2ino in your web browser using the device's IP address (e.g.: `http://192.168.1.100`) instead of `http://esp2ino.local`.
-2. **Try to connect using EspTouch.** See [Manually Connecting esp2ino to Wi-Fi](#smartconfig), below.
-3. **Use fallback mode.** See [Fallback / Offline Mode](Advanced%20Installation.md#wifi_fallback).
+esp2ino boots into safe mode when it encounters a problem in "normal" mode. Safe mode protects the device from permanent damage while still allowing you to flash new firmware.
 
-<a name="smartconfig"></a>
-## Manually Connecting esp2ino to Wi-Fi
+esp2ino's safe mode lacks many of the features available in "normal" mode. Safe mode cannot:
 
-esp2ino may run into trouble connecting to your Wi-Fi network. You can manually connect esp2ino to Wi-Fi using the following steps:
+1. Display a useful web interface.
+2. Connect to your home Wi-Fi network.
+3. Download firmware from the internet.
+4. Provide you with a backup of the factory firmware.
 
-1. Download an EspTouch app on [iOS (Official Release)](https://apps.apple.com/tr/app/espressif-esptouch/id1071176700) or [Android (Third Party)](https://play.google.com/store/apps/details?id=com.khoazero123.iot_esptouch_demo).
-2. Connect your phone to the network to which you want your Wyze device to connect. This must be a 2.4Ghz network.
-3. Power cycle your esp2ino. You have 2 minutes after plugging in the device to complete the next step.
-4. Open the Esptouch app. Enter your Wi-Fi password, hit Confirm, then wait a few seconds.
-5. If you see a confirmation message with the device's IP address, it's successfully connected to your network. You can access esp2ino through a web browser using that address.
+esp2ino's web interface is replaced with a "Safe Mode" message when the device boots into this mode.
+
+### Flashing Firmware in Safe Mode
+
+Follow these steps to flash firmware to esp2ino in safe mode:
+
+1. If you're connected to the esp2ino Wi-Fi network, switch back to your regular Wi-Fi network.
+2. Download the third party firmware file you wish to flash onto your computer.
+3. Download and install [Postman](https://www.postman.com/). You'll need to create an account first (sorry).
+4. Download and open the esp2ino safe mode Postman collection from this repo's [releases](https://github.com/elahd/esp2ino/tree/main/release) folder.
+5. Connect to the esp2ino Wi-Fi network.
+6. Select your firmware file from the Upload Firmware tab in Postman (arrow 1), then press Send (arrow 2).
+
+  ![Arrows pointing to action elements in esp2ino's Postman collection.](resources/screenshots/esp2ino_postman.png)
+7. Wait. Uploading firmware to esp2ino is _really_ slow. Expect the upload process to run for up to 10 minutes without showing any signs of progress.
+8. Follow steps 6 and 7 in the [standard flashing instructions](Home#flash_custom_firmware).
+
+## Device Boots Back Into esp2ino After Flashing Third Party Firmware
+
+Your device may boot into esp2ino after you flash your third party firmware from esp2ino, indicating an issue with your custom firmware file.
+
+This usually happens when downloading firmware (via Custom URL) from a website with browser redirects. (GitHub does this, as do many others.) If you run into this issue, try downloading the firmware to your computer and flashing it via esp2ino's Upload File mode.
+
+## Device Boots Into Wyze Firmware After Flashing esp2ino
+
+This usually indicates that your device can't access esp2ino's firmware repository at ota.elahd.com. Try flashing again later. If you're still having trouble, post to [discussions](https://github.com/elahd/esp2ino/discussions).
 
 ## Tasmota Keeps Rebooting
 
@@ -39,7 +56,8 @@ You may find that Tasmota reboots every 30 seconds. To stop this, you need to pu
 4. After the device reboots, unplug it. That is, physically remove it from the electrical outlet for a few seconds.
 5. Plug the device back in.
 
-
 <a name="support"></a>
+
 ## Requesting Support
-If you're running into trouble with esp2ino, start a discussion at https://github.com/elahd/esp2ino/discussions. If you've already loaded esp2ino onto your device, be sure to include the device's debug information. You can load this data by clicking on "Show Device Information" at the bottom of the esp2ino web UI.
+
+If you're running into trouble with esp2ino, start a discussion at <https://github.com/elahd/esp2ino/discussions>. If you've already loaded esp2ino onto your device, be sure to include the device's debug information. You can load this data by clicking on "Show Device Information" at the bottom of the esp2ino web UI.
