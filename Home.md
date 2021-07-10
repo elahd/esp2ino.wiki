@@ -47,7 +47,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
     ![esp2ino Wi-Fi network in MacOS](resources/screenshots/esp2ino_wifi.png)
 
-<a href="flash_custom_firmware"></a>
+<a name="flash_custom_firmware"></a>
 
 ### Use esp2ino to flash custom firmware
 
