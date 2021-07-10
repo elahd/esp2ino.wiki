@@ -30,6 +30,7 @@ Follow these steps to flash firmware to esp2ino in safe mode:
 
   ![Arrows pointing to action elements in esp2ino's Postman collection.](resources/screenshots/esp2ino_postman.png)
 7. Wait. Uploading firmware to esp2ino is _really_ slow. Expect the upload process to run for up to 10 minutes without showing any signs of progress.
+
 8. Follow steps 6 and 7 in the [standard flashing instructions](Home#flash_custom_firmware).
 
 ## Device Boots Back Into esp2ino After Flashing Third Party Firmware
