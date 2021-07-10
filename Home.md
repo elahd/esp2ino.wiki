@@ -78,7 +78,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 6. __Wait for your device to boot into its new firmware. Do not disconnect your computer from the esp2ino Wi-Fi network. (It'll disconnect on its own.)__ Your device will be unresponsive for a few minutes after its first boot while esp2ino rearranges files and deletes itself. If you're impatient, grab a coffee... walk the dog... take a shower... just DON'T. MESS. WITH. THE. DEVICE. Your device will be bricked if this step fails.
 
     *Again, it's critical that the device be allowed to sit undisturbed after flashing. No button pushing, unplugging, reloading esp2ino's web page, etc.*
-7. With some firmware (like Tasmota), you'll know that your device is ready for use when you can access the Tasmota Wi-Fi network. With other firmware, you'll know the device is ready when it connects to your router. If you don't see any signs of life after 15 minutes,try power cycling the device.
+7. With some firmware (like Tasmota), you'll know that your device is ready for use when you can access the Tasmota Wi-Fi network. With other firmware, you'll know the device is ready when it reconnects to your router. If you don't see any signs of life after 15 minutes, try power cycling the device.
 
 # Tasmota Device Templates
 
