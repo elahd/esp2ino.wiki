@@ -34,9 +34,7 @@ Follow these steps to flash firmware to esp2ino in safe mode:
 
 ## Device Boots Back Into esp2ino After Flashing Third Party Firmware
 
-Your device may boot into esp2ino after you flash your third party firmware from esp2ino, indicating an issue with your custom firmware file.
-
-This usually happens when downloading firmware (via Custom URL) from a website with browser redirects. (GitHub does this, as do many others.) If you run into this issue, try downloading the firmware to your computer and flashing it via esp2ino's Upload File mode.
+This usually happens when downloading firmware (via Custom URL) from an endpoint with browser redirects. (GitHub does this, as do many hosts.) If you run into this issue, try downloading the firmware to your computer and flashing it via esp2ino's Upload File mode.
 
 ## Device Boots Into Wyze Firmware After Flashing esp2ino
 
@@ -47,11 +45,7 @@ This usually indicates that your device can't access esp2ino's firmware reposito
 You may find that Tasmota reboots every 30 seconds. To stop this, you need to purge Wyze's Wi-Fi calibration data from the plug's flash chip. Perform the below steps *as fast as you can!* You need to beat the 30 second reboot timer.
 
 1. Load the device's Tasmota UI in your web browser.
-
-2. Load the Tasmota console. If your device has the IP address `192.168.1.100`, you can access the console at `http://192.168.1.100/cs`,
-
-    <!-- ![Tasmota Wi-Fi Network](resources/screenshots/wyze_plug_flasher_tasmota_console.png) -->
-
+2. Load the Tasmota console. If your device has the IP address `192.168.1.100`, you can access the console at `http://192.168.1.100/cs`.
 3. Enter `Reset 5` in the command input field and hit `Enter`. The device will reboot.
 4. After the device reboots, unplug it. That is, physically remove it from the electrical outlet for a few seconds.
 5. Plug the device back in.
