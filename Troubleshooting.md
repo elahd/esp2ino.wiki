@@ -2,7 +2,7 @@
 
 ## esp2ino's Web Interface Doesn't Load
 
-If you can't access esp2ino at [http://esp2ino.local], try [http://10.0.0.1].
+If you can't access esp2ino at [http://esp2ino.local](), try [http://10.0.0.1].
 
 ## esp2ino is in Safe Mode
 
