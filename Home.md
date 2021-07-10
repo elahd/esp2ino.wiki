@@ -57,7 +57,7 @@ Set up your Wyze Plug or Bulb using the official Wyze app. If you're setting up 
 
     If you're having trouble accessing esp2ino, see [Troubleshooting Wi-Fi](Troubleshooting#wifi_trouble).
 
-2. __Connect esp2ino to Wi-Fi__ using the "Connect to Wi-Fi" button in the yellow bar at the top of the page.
+2. __Connect esp2ino to your home Wi-Fi network__ using the "Connect to Wi-Fi" button in the yellow bar at the top of the page.
 
    This step is only necessary if you want esp2ino to download firmware over the internet. You can skip this step if you're uploading firmware from your computer.
 3. __Use esp2ino's Download Backup button to download a backup of your factory firmware.__ Currently, there is no practical way to revert to factory firmware OTA, but keeping a backup is still a good idea.
